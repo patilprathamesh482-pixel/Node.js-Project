@@ -1,0 +1,20 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @db.VarChar(50)
+  email       String  @unique @db.VarChar(50)
+  age         Int
+  parentName  String  @db.VarChar(50)
+  isDeleted   Boolean @default(false)
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+}
